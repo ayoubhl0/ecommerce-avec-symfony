@@ -1,0 +1,112 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Produits{% endblock %}
+
+{% block body %}
+
+<div class="container mt-5">
+
+    <!-- ========== HEADER ========== -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">🛒 Liste des produits</h2>
+
+        <div>
+            <!-- Bouton accueil -->
+            <a href="{{ path('app_home') }}" class="btn btn-outline-dark me-2">
+                🏠 Accueil
+            </a>
+
+            <!-- Bouton créer -->
+            <a href="{{ path('app_product_new') }}" class="btn btn-success">
+                + Ajouter un produit
+            </a>
+        </div>
+    </div>
+
+    <!-- ========== LISTE PRODUITS ========== -->
+    <div class="row">
+
+        {% for product in products %}
+            <div class="col-md-4 mb-4">
+
+                <div class="card product-card shadow-sm border-0 h-100">
+
+                    <!-- IMAGE -->
+                    {% if product.image %}
+                        <img src="{{ asset('uploads/' ~ product.image) }}"
+                             class="card-img-top"
+                             style="height:230px; object-fit:cover;">
+                    {% else %}
+                        <div class="text-center p-5 text-muted">
+                            Aucune image
+                        </div>
+                    {% endif %}
+
+                    <div class="card-body text-center">
+
+                        <h5 class="fw-bold">{{ product.name }}</h5>
+
+                        <p class="text-muted small">
+                            {{ product.description|slice(0, 90) }}...
+                        </p>
+
+                        <h4 class="text-success fw-bold">
+                            {{ product.price }} DT
+                        </h4>
+
+                        <div class="mt-3">
+                            <a href="{{ path('app_product_show', {'id': product.id}) }}"
+                               class="btn btn-outline-primary btn-sm me-2">
+                               Voir
+                            </a>
+
+                            <a href="{{ path('app_product_edit', {'id': product.id}) }}"
+                               class="btn btn-outline-warning btn-sm">
+                               Modifier
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        {% else %}
+            <div class="text-center text-muted">
+                Aucun produit trouvé.
+            </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<!-- ✅ STYLE CSS -->
+<style>
+    body {
+        background: #f4f6f9;
+    }
+
+    .product-card {
+        border-radius: 20px;
+        transition: 0.3s ease-in-out;
+        overflow: hidden;
+        background: #fff;
+    }
+
+    .product-card:hover {
+        transform: translateY(-8px);
+    }
+
+    .card-img-top {
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+    }
+
+    .btn {
+        border-radius: 30px;
+        padding: 6px 16px;
+    }
+</style>
+
+{% endblock %}

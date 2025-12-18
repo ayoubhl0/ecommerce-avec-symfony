@@ -7,5 +7,10 @@
 # To list all registered routes, run the following command:
 #   bin/console debug:router
 
+# config/routes.yaml
+# yaml-language-server: $schema=../vendor/symfony/routing/Loader/schema/routing.schema.json
+
 controllers:
-    resource: routing.controllers
+    resource: '../src/Controller/'
+    type: attribute
+

@@ -1,0 +1,58 @@
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0 p-4 form-card">
+
+                <h3 class="text-center fw-bold mb-4">
+                    📝 {{ button_label|default('Ajouter / Modifier') }}
+                </h3>
+
+                {{ form_start(form) }}
+
+                    <div class="mb-3">
+                        {{ form_widget(form) }}
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button class="btn btn-success btn-lg px-5">
+                            {{ button_label|default('Enregistrer') }}
+                        </button>
+                    </div>
+
+                {{ form_end(form) }}
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- ✅ STYLE CSS -->
+<style>
+
+    body {
+        background: #f4f6f9;
+    }
+
+    .form-card {
+        border-radius: 20px;
+        background: #ffffff;
+    }
+
+    label {
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+
+    input, textarea, select {
+        border-radius: 10px !important;
+        padding: 10px;
+    }
+
+    .btn {
+        border-radius: 30px;
+    }
+</style>

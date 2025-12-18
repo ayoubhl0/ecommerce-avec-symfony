@@ -1,0 +1,87 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ category ? category.name : 'Catégorie' }}{% endblock %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <!-- 🔙 Bouton Retour Accueil -->
+    <a href="{{ path('app_home') }}" class="btn btn-outline-dark mb-4">
+        🏠 Retour à l’accueil
+    </a>
+
+    <h2 class="mb-4">
+        Produits de la catégorie :
+        <span class="fw-bold">
+            {{ category ? category.name : 'Inconnue' }}
+        </span>
+    </h2>
+
+    <div class="row mt-3">
+        {% if products is not empty %}
+
+            {% for product in products %}
+                <div class="col-md-4 mb-4">
+
+                    <div class="card shadow-sm border-0 product-card">
+
+                        {% if product.image %}
+                            <img src="{{ asset('uploads/' ~ product.image) }}"
+                                 class="card-img-top"
+                                 style="height:220px; object-fit:cover;">
+                        {% endif %}
+
+                        <div class="card-body text-center">
+
+                            <h5 class="card-title fw-bold">{{ product.name }}</h5>
+
+                            <p class="text-muted">
+                                {{ product.description|slice(0, 90) }}...
+                            </p>
+
+                            <p class="fw-bold text-success fs-5">
+                                {{ product.price }} DT
+                            </p>
+
+                            <a href="{{ path('app_product_show', {'id': product.id}) }}"
+                               class="btn btn-primary btn-sm px-4">
+                                Voir
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+            {% endfor %}
+
+        {% else %}
+            <p class="text-center text-muted">
+                Aucun produit dans cette catégorie.
+            </p>
+        {% endif %}
+    </div>
+
+</div>
+
+<style>
+    body {
+        background: #f4f6f9;
+    }
+
+    .product-card {
+        border-radius: 20px;
+        transition: 0.3s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-8px);
+    }
+
+    .btn {
+        border-radius: 30px;
+        padding: 6px 20px;
+    }
+</style>
+
+{% endblock %}

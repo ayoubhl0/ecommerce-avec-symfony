@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+{% block title %}Accueil - MediaStore{% endblock %}
+
+{% block body %}
+
+<!-- ========== HERO SECTION ========== -->
+<div class="hero-section text-white text-center d-flex align-items-center justify-content-center"
+     style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('{{ asset('uploads/22.jpg') }}') center/cover no-repeat;
+            height: 60vh;
+            border-radius: 15px;">
+    <div>
+        <h1 class="display-4 fw-bold">Bienvenue sur MediaStore 🎮🎬</h1>
+        <p class="lead mb-4">Jeux vidéo • Films • Musique • Tout au même endroit</p>
+
+        <a href="{{ path('app_login') }}" class="btn btn-success btn-lg me-2">Se connecter</a>
+        <a href="{{ path('app_register') }}" class="btn btn-outline-light btn-lg">Créer un compte</a>
+    </div>
+</div>
+
+<!-- ========== SECTION CATÉGORIES ========== -->
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Nos Catégories</h2>
+
+    <div class="row">
+        {% for category in categories %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-lg category-card">
+
+                    <div class="card-body text-center">
+                        <h4 class="fw-bold">{{ category.name }}</h4>
+                        <p class="text-muted">Découvrez nos meilleurs produits</p>
+
+                        <a href="{{ path('app_category_show', {'id': category.id}) }}"
+                           class="btn btn-primary btn-sm px-4 mt-2">
+                           Voir produits
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p class="text-center text-muted">Aucune catégorie disponible pour le moment.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- ========== LOGO + FOOTER ========== -->
+<div class="text-center mt-5 pt-4 border-top">
+    <img src="{{ asset('uploads/R.jpg') }}" alt="Logo" style="height:70px;">
+    <p class="mt-2 text-muted small">© {{ "now"|date("Y") }} MediaStore — Tous droits réservés</p>
+</div>
+
+
+<!-- ✅ Styles personnalisés -->
+<style>
+    .category-card {
+        border-radius: 20px;
+        transition: 0.3s ease-in-out;
+        background: #ffffff;
+    }
+
+    .category-card:hover {
+        transform: translateY(-10px);
+    }
+
+    .btn {
+        border-radius: 30px;
+    }
+
+    body {
+        background-color: #f8f9fa;
+    }
+</style>
+
+{% endblock %}
